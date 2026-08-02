@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaxnäs Wildlife — Hunt, Fish, Gather in the Swedish Alps</title>
+<meta name="description" content="Mikael Gustafsson — guided hunting, fishing, and wilderness experiences near Kaxnäs in the Swedish alps. Big game, birds, fly fishing, wild cooking courses.">
+<style>
+/* ═══════════════ RESET & BASE ═══════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:17px}
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#d4ddd4;background:#0d1a0d;line-height:1.7}
+img{max-width:100%;display:block}
+a{color:#8ab88a;text-decoration:none;transition:.2s}
+a:hover{color:#a3cca3}
+h1,h2,h3,h4{font-weight:700;line-height:1.3}
+h2{font-size:2rem;margin-bottom:.5rem;color:#e8efe8}
+h3{font-size:1.25rem;color:#8ab88a}
+section{padding:5rem 1.5rem;max-width:1000px;margin:0 auto;position:relative}
+p{color:#bcc9bc;margin-bottom:1rem}
+.lead{font-size:1.2rem;color:#a3b8a3;max-width:620px}
+
+/* ═══════════════ DESIGN TOKENS ═══════════════ */
+:root{
+  --green-dark:#0d1a0d;--green:#132413;--green-card:#1a2e1a;
+  --green-border:#243824;--green-accent:#4a7c4f;--green-light:#6b9e6f;
+  --gold:#c9a96e;--gold-light:#d4b87a;
+  --muted:#7a8a7a;--red:#d44;--white-soft:#e8efe8;
+}
+
+/* ═══════════════ HEADER ═══════════════ */
+header{position:sticky;top:0;z-index:100;background:rgba(9,20,9,.95);border-bottom:1px solid var(--green-border);backdrop-filter:blur(8px)}
+nav{display:flex;justify-content:space-between;align-items:center;max-width:1000px;margin:0 auto;padding:.75rem 1.5rem}
+.logo{font-size:1.3rem;font-weight:700;color:#fff}.logo span{color:var(--gold)}
+.nav-links{display:flex;gap:1.2rem;list-style:none;flex-wrap:wrap}
+.nav-links a{color:#bcc9bc;font-size:.88rem}.nav-links a:hover{color:var(--gold);text-decoration:none}
+.hamburger{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:4px}
+.hamburger span{display:block;width:25px;height:2px;background:#e8efe8;transition:.3s}
+
+/* ═══════════════ SECTION BANNERS ═══════════════ */
+.section-banner{position:relative;height:280px;display:flex;align-items:center;justify-content:center;background-size:cover;background-position:center;margin-bottom:-1px}
+.section-banner::before{content:'';position:absolute;inset:0;background:rgba(9,20,9,.75)}
+.section-banner h2{position:relative;z-index:1;font-size:2.6rem;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.banner-hunting{background-image:url('https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=1200&q=80')}
+.banner-fishing{background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80')}
+.banner-courses{background-image:url('https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=1200&q=80')}
+.banner-packages{background-image:url('https://images.unsplash.com/photo-1500076656116-558758c991c1?w=1200&q=80')}
+.banner-practical{background-image:url('https://images.unsplash.com/photo-1533107862483-0e6344b0f4f2?w=1200&q=80')}
+.banner-guiding{background-image:url('https://images.unsplash.com/photo-1551632811-561732d1e306?w=1200&q=80')}
+.banner-area{background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80')}
+
+/* ═══════════════ HERO ═══════════════ */
+.hero{position:relative;min-height:90vh;display:flex;align-items:center;justify-content:center;text-align:center;
+  background:linear-gradient(160deg,#0a160a 0%,#0f1f0f 30%,#132413 60%,#0d1a0d 100%)}
+.hero::before{content:'';position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=1600&q=80') center/cover;
+  opacity:.35;mix-blend-mode:overlay}
+.hero::after{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 40% 60%,rgba(74,124,79,.2),transparent 60%)}
+.hero-content{position:relative;z-index:1;padding:2rem}
+.hero h1{font-size:clamp(2.2rem,5.5vw,3.8rem);color:#fff;margin-bottom:.4rem}
+.hero h1 span{color:var(--gold)}
+.hero p{font-size:1.2rem;color:#bcc9bc;margin-bottom:2rem;max-width:550px;margin-left:auto;margin-right:auto}
+
+/* ═══════════════ BUTTONS ═══════════════ */
+.btn{display:inline-block;padding:.85rem 2rem;border-radius:4px;font-weight:600;font-size:1rem;cursor:pointer;transition:.2s;border:none;text-align:center}
+.btn-gold{background:var(--gold);color:#111}.btn-gold:hover{background:var(--gold-light);text-decoration:none}
+.btn-green{background:var(--green-accent);color:#fff}.btn-green:hover{background:var(--green-light);text-decoration:none}
+.btn-outline{border:2px solid var(--gold);color:var(--gold);background:transparent;margin-left:.75rem}
+.btn-outline:hover{background:var(--gold);color:#111;text-decoration:none}
+.btn-sm{padding:.5rem 1.25rem;font-size:.9rem}
+
+/* ═══════════════ CARDS ═══════════════ */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:2rem}
+.card{background:var(--green-card);border-radius:8px;padding:2rem;border:1px solid var(--green-border);transition:.2s}
+.card:hover{border-color:var(--green-accent)}
+.card h3{color:var(--gold);margin-bottom:.5rem}
+.card h4{color:var(--white-soft);margin:.75rem 0 .25rem;font-size:.95rem}
+.card p{font-size:.93rem}
+.icon{font-size:2rem;margin-bottom:.5rem}
+
+/* ═══════════════ PACKAGE CARDS ═══════════════ */
+.package{border:2px solid var(--green-border);border-radius:8px;background:var(--green-card);overflow:hidden;transition:.2s}
+.package:hover{border-color:var(--gold)}
+.package-header{background:rgba(74,124,79,.15);padding:1.5rem;text-align:center;border-bottom:1px solid var(--green-border)}
+.package-header h3{font-size:1.5rem;margin-bottom:.15rem}
+.package-header .duration{color:var(--muted);font-size:.85rem}
+.package-body{padding:1.5rem}
+.package-body ul{list-style:none;margin-bottom:1rem}
+.package-body li{padding:.3rem 0;color:#bcc9bc;font-size:.92rem}
+.package-body li::before{content:'✓ ';color:var(--green-light)}
+.package-body li.not::before{content:'✗ ';color:var(--red)}
+.package-footer{padding:0 1.5rem 1.5rem;text-align:center}
+
+/* ═══════════════ TABLES ═══════════════ */
+table{width:100%;border-collapse:collapse;margin:1.5rem 0}
+th,td{padding:.7rem 1rem;text-align:left;border-bottom:1px solid var(--green-border)}
+th{color:var(--gold);font-weight:600;text-transform:uppercase;font-size:.8rem;letter-spacing:.05em}
+td{color:#bcc9bc;font-size:.92rem}
+
+/* ═══════════════ TESTIMONIALS ═══════════════ */
+.testimonials{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+blockquote{background:var(--green-card);border-left:4px solid var(--green-accent);padding:1.5rem;border-radius:0 8px 8px 0;font-style:italic;color:#bcc9bc}
+blockquote footer{margin-top:1rem;font-style:normal;color:var(--gold);font-weight:600}
+
+/* ═══════════════ FAQ ═══════════════ */
+details{border-bottom:1px solid var(--green-border);padding:1.25rem 0}
+details:first-of-type{border-top:1px solid var(--green-border)}
+summary{cursor:pointer;font-weight:600;color:var(--white-soft);font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::after{content:'+';font-size:1.4rem;color:var(--green-accent);margin-left:1rem;flex-shrink:0}
+details[open] summary::after{content:'−'}
+details .answer{padding-top:.75rem;color:#bcc9bc;font-size:.93rem}
+details .answer p{margin-bottom:.5rem}
+
+/* ═══════════════ CONTACT FORM ═══════════════ */
+.form-group{margin-bottom:1.2rem}
+label{display:block;margin-bottom:.3rem;color:#d4ddd4;font-weight:500;font-size:.92rem}
+label .hint{color:var(--muted);font-weight:400;font-size:.8rem}
+input,select,textarea{width:100%;padding:.75rem 1rem;background:var(--green);border:1px solid var(--green-border);border-radius:4px;color:#e8efe8;font:inherit;transition:.2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green-accent);box-shadow:0 0 0 3px rgba(74,124,79,.2)}
+textarea{resize:vertical;min-height:100px}
+.checkbox-group{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-top:.3rem}
+.checkbox-group label{display:flex;align-items:center;gap:.4rem;font-weight:400;cursor:pointer;font-size:.88rem;color:#bcc9bc}
+.checkbox-group input[type=checkbox],.checkbox-group input[type=radio]{width:auto;accent-color:var(--green-accent)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-section{border-top:1px solid var(--green-border);margin-top:1.75rem;padding-top:1.5rem}
+.form-section h4{color:var(--gold);margin-bottom:1rem}
+
+/* ═══════════════ INFOBOX ═══════════════ */
+.infobox{background:rgba(74,124,79,.1);border:1px solid var(--green-accent);border-radius:8px;padding:1.5rem;margin-top:1.5rem}
+.infobox h4{color:var(--green-light);margin-bottom:.5rem}
+.infobox p{font-size:.93rem;margin-bottom:.25rem}
+
+/* ═══════════════ QR ═══════════════ */
+.qr-section{text-align:center;padding:3rem 1.5rem}
+.qr-section canvas{margin:1rem auto;border-radius:8px}
+
+/* ═══════════════ FOOTER ═══════════════ */
+footer{text-align:center;padding:2.5rem 1.5rem;border-top:1px solid var(--green-border);color:var(--muted);font-size:.85rem;background:var(--green-dark)}
+footer a{color:var(--muted)}footer a:hover{color:var(--gold)}
+
+/* ═══════════════ HELPERS ═══════════════ */
+.bg-dark{background:var(--green-dark)}
+.bg-card{background:var(--green-card)}
+.text-gold{color:var(--gold)}
+.text-muted{color:var(--muted);font-size:.85rem}
+.text-center{text-align:center}
+.mt-1{margin-top:1rem}.mt-2{margin-top:2rem}.mt-3{margin-top:3rem}
+.mb-1{margin-bottom:1rem}.mb-2{margin-bottom:2rem}.mb-3{margin-bottom:3rem}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+.badge{display:inline-block;padding:.2rem .7rem;border-radius:3px;font-size:.76rem;font-weight:600}
+.badge-inc{background:rgba(107,158,111,.2);color:var(--green-light)}
+.badge-not{background:rgba(204,68,68,.12);color:var(--red)}
+.badge-info{background:rgba(201,169,110,.12);color:var(--gold)}
+
+/* ═══════════════ RESPONSIVE ═══════════════ */
+@media(max-width:768px){
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(9,20,9,.98);flex-direction:column;padding:1rem;gap:.4rem;border-bottom:1px solid var(--green-border)}
+  .nav-links.open{display:flex}
+  .hamburger{display:flex}
+  .form-row,.grid-2{grid-template-columns:1fr}
+  .hero{min-height:65vh}
+  .section-banner{height:180px}
+  .section-banner h2{font-size:1.8rem}
+  .btn-outline{margin-left:0;margin-top:.75rem}
+  h2{font-size:1.6rem}
+  section{padding:3rem 1.2rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ HEADER ═══════════ -->
+<header>
+  <nav>
+    <a href="#" class="logo">Kaxnäs <span>Wildlife</span></a>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#hunting">Hunting</a></li>
+      <li><a href="#fishing">Fishing</a></li>
+      <li><a href="#courses">Courses</a></li>
+      <li><a href="#guiding">Guiding</a></li>
+      <li><a href="#packages">Packages</a></li>
+      <li><a href="#practical">Practical Info</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact" class="btn btn-gold btn-sm" style="color:#111;padding:.35rem 1rem">Book Now</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>Wilderness.<br><span>Hunt. Fish. Gather.</span></h1>
+    <p>Guided expeditions in the Swedish alps with Mikael Gustafsson — 20+ years in these forests, mountains, and waters.</p>
+    <a href="#contact" class="btn btn-gold">Book an Expedition</a>
+    <a href="#about" class="btn btn-outline">Meet Your Guide</a>
+  </div>
+</section>
+
+<!-- ═══════════ ABOUT ═══════════ -->
+<section id="about">
+  <h2>The Guide</h2>
+  <div class="grid-2">
+    <div>
+      <p class="lead">Mikael Gustafsson — hunter, fisherman, and wilderness guide. Local to Kaxnäs. Over twenty years reading these forests and waters.</p>
+      <p>Mikael doesn't just guide — he lives the land year-round. He knows where the capercaillie lek in spring, where char run in autumn, and where moose bed down when the snow comes. Two exceptional hunting dogs work alongside him, specialists on birds and small to medium game.</p>
+      <p>When you book with Mikael you get access to terrain most hunters never see — private leases, remote waters, and local knowledge no map can give you.</p>
+      <p><strong>Philosophy:</strong> This isn't trophy hunting. Mikael believes in the full experience — tracking, the wait, the shot, the field dressing, and honoring the animal by using everything. He'll teach you to read the land, not just hunt it. Come as a client, leave as a friend — many do.</p>
+    </div>
+    <div class="card" style="text-align:center">
+      <div style="font-size:3.5rem;margin-bottom:.25rem">🐕‍🦺</div>
+      <h3>The Dogs</h3>
+      <p>Two well-trained hunting dogs, custom to the terrain. Specialists on forest birds, grouse, and ptarmigan. Their nose and Mikael's direction — you'll see game you'd never find alone.</p>
+      <div style="margin-top:1.5rem;border-radius:8px;overflow:hidden;height:180px;
+        background:url('https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600&q=80') center/cover"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ HUNTING BANNER ═══════════ -->
+<div class="section-banner banner-hunting" id="hunting">
+  <h2>Hunting</h2>
+</div>
+
+<!-- ═══════════ HUNTING ═══════════ -->
+<section>
+  <p class="lead text-center" style="margin:0 auto 2rem">Big game, small game, birds. Seasons, terrain, and a guide who knows where the game moves.</p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="icon">🫎</div>
+      <h3>Big Game</h3>
+      <p>Moose (<em>älg</em>) and brown bear (<em>björn</em>). Serious expeditions on vast hunting grounds. Mikael handles all logistics — blinds, transport, tracking, field dressing.</p>
+      <h4>Season</h4><p>Moose: Sep–Oct. Bear: Aug–Oct.</p>
+      <h4>Requirements</h4><p>Valid hunting license. Weapon permit. Bear exam for bear hunts.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🦊</div>
+      <h3>Small Game</h3>
+      <p>Hare, red fox, pine marten. Fast, dynamic hunting with dogs. Accessible for most fitness levels. High success rate.</p>
+      <h4>Season</h4><p>Hare: Sep–Feb. Fox &amp; marten: Aug–Mar.</p>
+      <h4>Requirements</h4><p>Hunting license. Weapon permit (or borrow ours).</p>
+    </div>
+    <div class="card">
+      <div class="icon">🐦</div>
+      <h3>Birds</h3>
+      <p>Capercaillie (<em>tjäder</em>), black grouse (<em>orre</em>), ptarmigan (<em>ripa</em>), and other forest birds. Mikael's dogs excel here — world-class forest and alpine bird hunting.</p>
+      <h4>Season</h4><p>Forest birds: Aug–Jan. Ptarmigan: Aug–Feb.</p>
+      <h4>Requirements</h4><p>Hunting license. Shotgun permit. Dogs included.</p>
+    </div>
+  </div>
+
+  <h3 class="mt-3 mb-1">Game by Season</h3>
+  <div style="overflow-x:auto">
+  <table>
+    <thead><tr><th>Season</th><th>Big Game</th><th>Small Game</th><th>Birds</th></tr></thead>
+    <tbody>
+      <tr><td>Spring <span class="text-muted">(Mar–May)</span></td><td>Bear <span class="text-muted">(limited)</span></td><td>—</td><td>Capercaillie, Black Grouse <span class="text-muted">(lek — observation only)</span></td></tr>
+      <tr><td>Autumn <span class="text-muted">(Aug–Oct)</span></td><td>Moose, Bear</td><td>Hare, Fox</td><td>Capercaillie, Black Grouse, Ptarmigan</td></tr>
+      <tr><td>Winter <span class="text-muted">(Nov–Feb)</span></td><td>—</td><td>Hare, Fox, Marten</td><td>Ptarmigan</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="infobox mt-2">
+    <h4>☀️ Summer — Off-Season for Hunting, Open for Everything Else</h4>
+    <p>Hunting is closed June–July. But summer in the Swedish alps is spectacular — endless daylight, warm temperatures, and nature in full bloom. <strong>Fly fishing is at its peak.</strong> Hiking, wildlife tracking, and custom expeditions run all summer. The wild cooking course works year-round with local game and seasonal wild ingredients.</p>
+  </div>
+</section>
+
+<!-- ═══════════ FISHING BANNER ═══════════ -->
+<div class="section-banner banner-fishing" id="fishing">
+  <h2>Fishing</h2>
+</div>
+
+<!-- ═══════════ FISHING ═══════════ -->
+<section>
+  <p class="lead text-center" style="margin:0 auto 2rem">Fly fishing, spin fishing, and ice fishing in alpine waters. Wild fish, no crowds.</p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="icon">🎣</div>
+      <h3>Fly Fishing</h3>
+      <p>Target grayling (<em>harr</em>), brown trout (<em>öring</em>), and arctic char (<em>röding</em>) in rivers and alpine lakes. Mikael knows the productive stretches — when, where, what fly.</p>
+      <h4>Season</h4><p>Jun–Sep (ice-free). Peak grayling: Jul–Aug. Char: Aug–Sep.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🧊</div>
+      <h3>Ice Fishing</h3>
+      <p>Winter angling (<em>pimpelfiske</em>) and tip-up fishing (<em>angelfiske</em>) on frozen lakes. Perch, pike, and char through the ice. Heated shelter tents provided.</p>
+      <h4>Season</h4><p>Dec–Apr (ice conditions permitting).</p>
+    </div>
+  </div>
+
+  <h3 class="mt-3 mb-1">Fish Species</h3>
+  <div style="overflow-x:auto">
+  <table>
+    <thead><tr><th>Species</th><th>Swedish</th><th>Methods</th><th>Waters</th><th>Season</th></tr></thead>
+    <tbody>
+      <tr><td>Grayling</td><td>Harr</td><td>Fly fishing, spin</td><td>Rivers, streams</td><td>Jun–Sep</td></tr>
+      <tr><td>Brown Trout</td><td>Öring</td><td>Fly fishing, spin, ice</td><td>Lakes, rivers</td><td>Jun–Sep, Dec–Apr</td></tr>
+      <tr><td>Arctic Char</td><td>Röding</td><td>Fly fishing, ice fishing</td><td>Alpine lakes</td><td>Jul–Sep, Dec–Apr</td></tr>
+      <tr><td>Pike</td><td>Gädda</td><td>Spin, ice fishing</td><td>Larger lakes</td><td>May–Sep, Dec–Apr</td></tr>
+      <tr><td>Perch</td><td>Abborre</td><td>Spin, ice fishing</td><td>Most waters</td><td>Year-round</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="infobox">
+    <h4>🎫 Fishing Licenses (Fiskekort)</h4>
+    <p><strong>Not included</strong> in packages unless stated. Mikael helps you purchase the correct license.</p>
+    <p>Different waters = different licenses managed by local fishing associations (<em>fiskevårdsområden</em>). Day passes: ~50–200 SEK. We tell you exactly which license you need and help you buy it online or at ICA Ladan in Kaxnäs.</p>
+    <p><span class="badge badge-info">Important</span> Fishing without a valid license results in fines. We ensure everything is in order.</p>
+  </div>
+</section>
+
+<!-- ═══════════ COURSES BANNER ═══════════ -->
+<div class="section-banner banner-courses" id="courses">
+  <h2>Courses</h2>
+</div>
+
+<!-- ═══════════ COURSES ═══════════ -->
+<section>
+  <p class="lead text-center" style="margin:0 auto 2rem">Take more than a memory home. Learn to cook, cast, and tie — skills for life.</p>
+  <div class="cards">
+    <div class="card">
+      <div class="icon">🔥</div>
+      <h3>Wild Cooking</h3>
+      <p>Full-day course in Mikael's forest house, deep in the woods. Prepare a complete meal using only what you hunt and gather — game, wild herbs, berries, mushrooms. Open-fire techniques. Traditional Swedish wilderness cuisine.</p>
+      <p><span class="badge badge-info">Seasonal</span> Menu varies with what nature provides.</p>
+      <p><span class="badge badge-inc">Included</span> All ingredients, equipment, forest house venue, meal.</p>
+      <p><span class="badge badge-not">Not included</span> Transport to forest house (arranged — snowmobile in winter).</p>
+    </div>
+    <div class="card">
+      <div class="icon">🪰</div>
+      <h3>Fly Fishing Course</h3>
+      <p>Half-day or full-day. Casting technique, reading water, fly selection. Beginner to intermediate. Learn on rivers Mikael has fished for 20 years.</p>
+      <p><span class="badge badge-inc">Included</span> Rod, reel, flies, waders (on request), instruction.</p>
+      <p><span class="badge badge-not">Not included</span> Fishing license (~50–150 SEK).</p>
+    </div>
+    <div class="card">
+      <div class="icon">🪢</div>
+      <h3>Fly Tying</h3>
+      <p>Evening or half-day workshop. Materials, patterns, and the local flies proven in these waters. Tie grayling flies, char streamers, and dry flies for trout. You keep what you tie.</p>
+      <p><span class="badge badge-inc">Included</span> All materials, vice, tools, instruction, your finished flies.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ GUIDING BANNER ═══════════ -->
+<div class="section-banner banner-guiding" id="guiding">
+  <h2>Guiding &amp; Custom Expeditions</h2>
+</div>
+
+<!-- ═══════════ GUIDING ═══════════ -->
+<section>
+  <p class="lead text-center" style="margin:0 auto 2rem">Not just hunting and fishing. Explore the Swedish alps on foot, track wildlife, or build a custom expedition around your interests.</p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="icon">🥾</div>
+      <h3>Hiking &amp; Wildlife Tracking</h3>
+      <p>Guided day hikes and multi-day treks through the forests and alpine terrain around Kaxnäs. Mikael reads the landscape — tracks, trails, and signs most people walk right past. Learn to identify tracks, spot game from a distance, and understand the rhythm of the wilderness.</p>
+      <h4>What You'll See</h4><p>Moose, reindeer, fox, hare, capercaillie, black grouse, ptarmigan, golden eagle. No guarantees — but Mikael knows where to look.</p>
+      <h4>Season</h4><p>May–October. Peak wildlife viewing: May–June (calving season), September (rut).</p>
+      <p><span class="badge badge-inc">Included</span> Guide, transport, coffee/tea, binoculars (on request).</p>
+      <p><span class="badge badge-not">Not included</span> Accommodation, meals (can be arranged).</p>
+    </div>
+    <div class="card">
+      <div class="icon">🧭</div>
+      <h3>Custom Expeditions</h3>
+      <p>Have a specific goal? Want to combine activities your way? Mikael builds custom trips — hunting in the morning, fishing in the afternoon, cooking in the evening. Or a multi-day trek with wildlife tracking and fly fishing along the way. Or winter survival and ice fishing. If it happens in these forests and mountains, Mikael can make it happen.</p>
+      <h4>Examples</h4>
+      <p>Winter bushcraft weekend · Alpine lake fly fishing trek · Photography + wildlife tracking · Family nature immersion · Corporate wilderness days · Bachelor/bachelorette outdoor adventures.</p>
+      <p><span class="badge badge-info">Pricing</span> Custom expeditions priced individually. Contact us with your idea.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PACKAGES BANNER ═══════════ -->
+<div class="section-banner banner-packages" id="packages">
+  <h2>Packages</h2>
+</div>
+
+<!-- ═══════════ PACKAGES ═══════════ -->
+<section>
+  <p class="lead text-center" style="margin:0 auto 2rem">Ready-made experiences. Every package is customisable — contact us to build your own.</p>
+
+  <div class="cards">
+    <div class="package">
+      <div class="package-header">
+        <h3>Hunt &amp; Cook</h3>
+        <div class="duration">1 Day</div>
+      </div>
+      <div class="package-body">
+        <h4 style="color:#e8efe8;margin-bottom:.5rem">Included</h4>
+        <ul>
+          <li>Half-day guided hunt (birds or small game)</li>
+          <li>Mikael's hunting dogs</li>
+          <li>Evening wild cooking course — forest house</li>
+          <li>Full dinner — game, wild herbs, open fire</li>
+          <li>Transport (4WD)</li>
+        </ul>
+        <h4 style="color:#e8efe8;margin-bottom:.5rem">Not Included</h4>
+        <ul>
+          <li class="not">Hunting license &amp; weapon permit</li>
+          <li class="not">Accommodation <span class="text-muted">(we help arrange)</span></li>
+        </ul>
+      </div>
+      <div class="package-footer">
+        <p style="color:var(--gold);font-weight:600;font-size:1.1rem">Price on request</p>
+        <a href="#contact" class="btn btn-green btn-sm mt-1">Book This</a>
+      </div>
+    </div>
+
+    <div class="package">
+      <div class="package-header">
+        <h3>Two-Day Adventure</h3>
+        <div class="duration">2 Days · 1 Night</div>
+      </div>
+      <div class="package-body">
+        <h4 style="color:#e8efe8;margin-bottom:.5rem">Included</h4>
+        <ul>
+          <li>1 day guided hunt (birds/small game, dogs)</li>
+          <li>1 day guided fishing (fly or ice)</li>
+          <li>Fishing equipment — rods, flies, ice drills</li>
+          <li>Transport (4WD, snowmobile in winter)</li>
+          <li><strong>1 night accommodation</strong> — Jänsmässholmen</li>
+          <li>Day 1 dinner + Day 2 lunch</li>
+        </ul>
+        <h4 style="color:#e8efe8;margin-bottom:.5rem">Not Included</h4>
+        <ul>
+          <li class="not">Hunting license &amp; weapon permit</li>
+          <li class="not">Fishing license (~50–150 SEK/day)</li>
+        </ul>
+      </div>
+      <div class="package-footer">
+        <p style="color:var(--gold);font-weight:600;font-size:1.1rem">Price on request</p>
+        <a href="#contact" class="btn btn-green btn-sm mt-1">Book This</a>
+      </div>
+    </div>
+
+    <div class="package">
+      <div class="package-header">
+        <h3>Full Week Immersion</h3>
+        <div class="duration">5–7 Days · Custom</div>
+      </div>
+      <div class="package-body">
+        <h4 style="color:#e8efe8;margin-bottom:.5rem">Included</h4>
+        <ul>
+          <li>Mix of hunting, fishing, cooking</li>
+          <li>Mikael's dogs for all hunt days</li>
+          <li>All fishing equipment</li>
+          <li>All transport (4WD, snowmobile, boat)</li>
+          <li>Accommodation arranged</li>
+          <li>Most meals + optional fly tying evening</li>
+        </ul>
+        <h4 style="color:#e8efe8;margin-bottom:.5rem">Not Included</h4>
+        <ul>
+          <li class="not">Hunting license &amp; weapon permit</li>
+          <li class="not">Fishing licenses</li>
+          <li class="not">Alcoholic beverages</li>
+        </ul>
+      </div>
+      <div class="package-footer">
+        <p style="color:var(--gold);font-weight:600;font-size:1.1rem">Price on request</p>
+        <a href="#contact" class="btn btn-green btn-sm mt-1">Book This</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PRACTICAL INFO BANNER ═══════════ -->
+<div class="section-banner banner-practical" id="practical">
+  <h2>Practical Info</h2>
+</div>
+
+<!-- ═══════════ PRACTICAL INFO ═══════════ -->
+<section>
+  <p class="lead text-center" style="margin:0 auto 2rem">Licenses, equipment, rules, and what to expect. Read before you book.</p>
+
+  <div class="cards">
+    <div class="card">
+      <h3>🪪 Licenses &amp; Permits</h3>
+      <h4>Hunting License</h4>
+      <p>All hunters must hold a valid Swedish <em>jägarexamen</em> or equivalent recognized by Swedish authorities. EU/EEA licenses generally accepted. Non-EU: contact us early — allow 4–8 weeks for permit processing.</p>
+      <h4>Weapon Permit</h4>
+      <p>Valid firearm permit required for your weapon. Foreign hunters: temporary import permits can be arranged — start early.</p>
+      <h4>Fishing License</h4>
+      <p><strong>Not included.</strong> ~50–200 SEK/day depending on water. We guide you through purchase.</p>
+    </div>
+    <div class="card">
+      <h3>🔫 Weapons &amp; Safety</h3>
+      <h4>Bring Your Own</h4>
+      <p>Standard calibers: .30-06, .308, 6.5×55 (big game). 12ga (birds). Transport unloaded in case.</p>
+      <h4>Borrow Ours</h4>
+      <p>Available for small game and bird hunting under Mikael's supervision. <strong>Must be arranged in advance.</strong> Not available for big game.</p>
+      <h4>Safety</h4>
+      <p>Safety briefing before every hunt. Weapon unloaded during transport. Muzzle discipline at all times. <strong>Zero tolerance</strong> for unsafe handling — trip ends immediately, no refund.</p>
+    </div>
+    <div class="card">
+      <h3>🎒 Equipment</h3>
+      <h4>We Provide</h4>
+      <p>Fishing rods, reels, flies, ice drills, ice tents, waders (on request), life vests, first aid, GPS/radio, 4WD, snowmobile, game carriers.</p>
+      <h4>You Bring</h4>
+      <p>Layered clothing (wool base → fleece mid → waterproof outer), sturdy boots (insulated in winter), gloves, hat, sunglasses, personal medication, camera. Detailed list after booking.</p>
+      <h4>Winter</h4>
+      <p>Temperatures as low as -30°C. Proper gear essential — we advise on rentals if needed.</p>
+    </div>
+    <div class="card">
+      <h3>🛷 Snowmobile</h3>
+      <h4>When</h4>
+      <p>Winter access to remote hunting grounds, ice fishing, forest house. Season: Dec–Apr.</p>
+      <h4>Who Drives</h4>
+      <p>Mikael drives. Clients ride passenger. Want to drive? You need a valid snowmobile license — let us know when booking.</p>
+      <h4>Provided</h4>
+      <p>Snowmobile, fuel, helmet, warm overalls/boots (on request), safety briefing.</p>
+      <h4>Rules</h4>
+      <p>Designated trails and local regulations. Protected areas off-limits. Mikael knows all legal routes.</p>
+    </div>
+    <div class="card">
+      <h3>🏨 Accommodation</h3>
+      <h4>Jänsmässholmen</h4>
+      <p>Hotel at the foot of Offerdalsfjällen, ~40 min west of Kaxnäs. 18 rooms, 36 beds. Bar, restaurant, sauna, relax area. <strong>Included in Two-Day and Full Week packages.</strong></p>
+      <h4>Other Options</h4>
+      <p>Local cabins and guesthouses. We help arrange. See <a href="https://projektkaxas.se/har-hittar-du-boende-i-kaxasbygden/" target="_blank" rel="noopener">Projekt Kaxås</a> for listings.</p>
+    </div>
+    <div class="card">
+      <h3>📜 Rules &amp; Ethics</h3>
+      <h4>Swedish Hunting Law</h4>
+      <p>All hunting follows Swedish regulations — bag limits, seasons, permitted methods. Mikael ensures full compliance.</p>
+      <h4>Ethical Hunting</h4>
+      <p>Clean shots only. Wounded game tracked immediately with dogs. Nothing wasted.</p>
+      <h4>Catch &amp; Release</h4>
+      <p>Fishing primarily catch-and-release unless you want to keep fish. Follow size and bag limits.</p>
+      <h4>Leave No Trace</h4>
+      <p>Pack out what you pack in. This is Mikael's home — respect the land, water, and wildlife.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ TESTIMONIALS ═══════════ -->
+<section id="testimonials" class="bg-dark">
+  <div class="text-center mb-2"><h2>What Clients Say</h2></div>
+  <div class="testimonials">
+    <blockquote>
+      &ldquo;An unforgettable hunt. Mikael's knowledge of terrain and game is astonishing. Two capercaillie and a black grouse in one morning. The dogs are phenomenal.&rdquo;
+      <footer>— Johan, Stockholm</footer>
+    </blockquote>
+    <blockquote>
+      &ldquo;Came for the fly fishing, left with cooking skills I never expected. Preparing grayling I caught myself over open fire in a forest house — that meal changed how I think about food.&rdquo;
+      <footer>— Emma &amp; Fredrik, Gothenburg</footer>
+    </blockquote>
+    <blockquote>
+      &ldquo;Mikael shares more than a guide service — he shares a philosophy of life. Ice fishing on a frozen lake at sunset, complete silence except the ice singing. Pure magic.&rdquo;
+      <footer>— Anders, Copenhagen</footer>
+    </blockquote>
+    <blockquote>
+      &ldquo;Best course I've ever taken. Fly tying with Mikael — patient, funny, deeply knowledgeable. I've been tying my own flies since and catching grayling on them.&rdquo;
+      <footer>— Lisa, Umeå</footer>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ═══════════ AREA BANNER ═══════════ -->
+<div class="section-banner banner-area" id="area">
+  <h2>The Area</h2>
+</div>
+
+<!-- ═══════════ AREA ═══════════ -->
+<section>
+  <p class="lead text-center" style="margin:0 auto 2rem">Kaxnäs, Jämtland — deep in the Swedish alps between Åre and Östersund. Clean air, wild water, vast forests.</p>
+  <div class="cards">
+    <div class="card">
+      <div class="icon">📍</div>
+      <h3>Location</h3>
+      <p>Jämtland county. ~60 km to Östersund, ~70 km to Åre. Nearest airport: Åre Östersund (OSD), ~50 min drive. Remote enough for true wilderness — accessible enough to reach in a day.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🌿</div>
+      <h3>Nature</h3>
+      <p>Europe's cleanest air (WHO, 2018). Water you can drink straight from the lake. Forests, mountains, rivers, alpine tundra — all within range of Kaxnäs. The region shifts dramatically with seasons.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎿</div>
+      <h3>Beyond the Hunt</h3>
+      <p>Skiing: Almåsa Alpin (10 km), Åre (70 km). Hiking trails. Snowmobile routes. Riding, tennis, ice rink. Year-round adventure for companions who don't hunt or fish.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🛒</div>
+      <h3>Local Services</h3>
+      <p><strong>ICA Ladan</strong> — grocery store in Kaxnäs, well-stocked. <strong>Gas station</strong> — fuel and basic supplies. <strong>Fjällkonditoriet</strong> — bakery and café. <strong>Wärdshus</strong> — local inn and restaurant. <strong>School &amp; preschool</strong> — Kaxnäs has a growing school (thanks to 66 new children since Projekt Kaxås started). Pharmacy and health center in Änge (~15 km). Building supplies and sports rental also available locally.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FAQ ═══════════ -->
+<section id="faq" class="bg-dark">
+  <div class="text-center mb-2"><h2>Frequently Asked Questions</h2></div>
+  <details>
+    <summary>Do I need a Swedish hunting license?</summary>
+    <div class="answer"><p>Yes. Swedish <em>jägarexamen</em> or recognized equivalent from EU/EEA. Non-EU hunters: contact us early — we help with temporary permits. Allow 4–8 weeks.</p></div>
+  </details>
+  <details>
+    <summary>Can I borrow a weapon?</summary>
+    <div class="answer"><p>Small game and birds: yes, under Mikael's supervision. Must arrange in advance. Big game: no — bring your own rifle with valid permit.</p></div>
+  </details>
+  <details>
+    <summary>Are fishing licenses included?</summary>
+    <div class="answer"><p>Generally no — purchased separately (~50–200 SEK/day). We tell you exactly which license and help you buy it. Takes five minutes.</p></div>
+  </details>
+  <details>
+    <summary>What if the weather is bad?</summary>
+    <div class="answer"><p>We hunt and fish in most conditions. Extreme weather (storms, unsafe ice): we reschedule or adjust. -30°C is normal in winter — dress right, you'll be fine.</p></div>
+  </details>
+  <details>
+    <summary>Can beginners join?</summary>
+    <div class="answer"><p>Absolutely. Most clients aren't experts. Mikael tailors every expedition to your level. Courses are beginner-friendly. Novice hunters: start with small game or birds — accessible, high success.</p></div>
+  </details>
+  <details>
+    <summary>What accommodation is included?</summary>
+    <div class="answer"><p><strong>Jänsmässholmen</strong> (18 rooms, restaurant, sauna) is included in Two-Day and Full Week packages. Other packages: we help you book. Cabins and camping available on request.</p></div>
+  </details>
+  <details>
+    <summary>How do I get to Kaxnäs?</summary>
+    <div class="answer"><p>Fly to <strong>Åre Östersund Airport (OSD)</strong>, ~50 min drive. Rental cars available. Train to Östersund then bus/taxi. We can arrange pickup — ask when booking.</p></div>
+  </details>
+  <details>
+    <summary>How far ahead should I book?</summary>
+    <div class="answer"><p>As early as possible. Prime seasons (Sep moose hunt, Aug–Sep bird opener) book out months ahead. Minimum 2 weeks for simple packages, 4–8 weeks if you need license help.</p></div>
+  </details>
+  <details>
+    <summary>What's the cancellation policy?</summary>
+    <div class="answer"><p>Full refund (minus admin fee) with 30+ days notice. 50% at 14–30 days. No refund under 14 days unless we resell your dates. We recommend travel insurance.</p></div>
+  </details>
+  <details>
+    <summary>Minimum group size?</summary>
+    <div class="answer"><p>No minimum — solo hunters and anglers welcome. Maximum varies (4–6 for hunting, flexible for fishing). Contact us with your group size.</p></div>
+  </details>
+</section>
+
+<!-- ═══════════ CONTACT ═══════════ -->
+<section id="contact" class="bg-dark">
+  <div class="text-center mb-2">
+    <h2>Book Your Expedition</h2>
+    <p class="lead" style="margin:0 auto">Fill out the form. We reply within 24 hours with availability, a tailored proposal, and pricing. No obligation.</p>
+  </div>
+
+  <form id="offerForm" style="max-width:680px;margin:2rem auto 0">
+    <div class="form-row">
+      <div class="form-group"><label for="name">Full Name *</label><input type="text" id="name" name="name" required></div>
+      <div class="form-group"><label for="email">Email *</label><input type="email" id="email" name="email" required></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label for="phone">Phone <span class="hint">(for coordination)</span></label><input type="tel" id="phone" name="phone"></div>
+      <div class="form-group"><label for="nationality">Nationality</label><input type="text" id="nationality" name="nationality" placeholder="Needed for license requirements"></div>
+    </div>
+
+    <div class="form-section">
+      <h4>What Interests You?</h4>
+      <div class="checkbox-group">
+        <label><input type="checkbox" name="interest" value="Big game hunting"> Big game</label>
+        <label><input type="checkbox" name="interest" value="Small game hunting"> Small game</label>
+        <label><input type="checkbox" name="interest" value="Bird hunting"> Birds</label>
+        <label><input type="checkbox" name="interest" value="Fly fishing"> Fly fishing</label>
+        <label><input type="checkbox" name="interest" value="Ice fishing"> Ice fishing</label>
+        <label><input type="checkbox" name="interest" value="Wild cooking course"> Wild cooking</label>
+        <label><input type="checkbox" name="interest" value="Fly fishing course"> Fly fishing course</label>
+        <label><input type="checkbox" name="interest" value="Fly tying course"> Fly tying</label>
+        <label><input type="checkbox" name="interest" value="Hiking / Wildlife tracking"> Hiking / Wildlife tracking</label>
+        <label><input type="checkbox" name="interest" value="Custom expedition"> Custom expedition</label>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h4>Preferred Package</h4>
+      <div class="checkbox-group">
+        <label><input type="radio" name="package" value="Hunt & Cook (1 day)"> Hunt &amp; Cook (1 day)</label>
+        <label><input type="radio" name="package" value="Two-Day Adventure"> Two-Day Adventure</label>
+        <label><input type="radio" name="package" value="Full Week Immersion"> Full Week Immersion</label>
+        <label><input type="radio" name="package" value="Custom"> Custom / I'll describe below</label>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group"><label for="groupSize">Group Size</label><select id="groupSize" name="groupSize"><option value="">Select…</option><option>1 person</option><option>2 people</option><option>3–4 people</option><option>5–6 people</option><option>7+ people</option></select></div>
+      <div class="form-group"><label for="experience">Experience Level</label><select id="experience" name="experience"><option value="">Select…</option><option>Beginner</option><option>Intermediate</option><option>Experienced</option><option>Mixed group</option></select></div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group"><label for="dates">Preferred Dates</label><input type="text" id="dates" name="dates" placeholder="e.g. September 10–15, or flexible"></div>
+      <div class="form-group"><label for="flexibility">Flexibility</label><select id="flexibility" name="flexibility"><option value="">Select…</option><option>Fixed dates</option><option>± 3 days</option><option>± 1 week</option><option>Very flexible</option></select></div>
+    </div>
+
+    <div class="form-section">
+      <h4>Equipment &amp; Licenses</h4>
+      <div class="checkbox-group">
+        <label><input type="checkbox" name="needs" value="Need to borrow weapon"> I need to borrow a weapon</label>
+        <label><input type="checkbox" name="needs" value="Need fishing equipment"> I need fishing equipment</label>
+        <label><input type="checkbox" name="needs" value="Need cold weather gear"> I need cold-weather gear</label>
+        <label><input type="checkbox" name="needs" value="Need help with licenses"> I need help with licenses/permits</label>
+        <label><input type="checkbox" name="needs" value="Need airport pickup"> I need airport pickup</label>
+      </div>
+    </div>
+
+    <div class="form-group"><label for="message">Message / Special Requests</label><textarea id="message" name="message" placeholder="Dietary requirements, mobility concerns, specific goals…"></textarea></div>
+
+    <button type="submit" class="btn btn-green" style="width:100%;font-size:1.1rem;padding:1rem">Send Booking Request</button>
+    <p class="text-center text-muted" style="margin-top:.75rem">Opens your email client. We reply within 24 hours. No payment now.</p>
+  </form>
+</section>
+
+<!-- ═══════════ QR ═══════════ -->
+<div class="qr-section bg-dark">
+  <h3 style="color:var(--green-light);margin-bottom:.25rem">Scan to Visit</h3>
+  <div id="qrcode"></div>
+  <p class="text-muted">kaxnaswildlife.hampusadamsson.com</p>
+</div>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <p><strong>Kaxnäs Wildlife</strong> — Mikael Gustafsson</p>
+  <p>Kaxnäs, Jämtland, Swedish Alps</p>
+  <p><a href="mailto:mikael.gustafsson@kaxnaswildlife.hampusadamsson.com">mikael.gustafsson@kaxnaswildlife.hampusadamsson.com</a></p>
+  <p class="mt-1">Accommodation: <a href="https://projektkaxas.se/har-hittar-du-boende-i-kaxasbygden/" target="_blank" rel="noopener">projektkaxas.se</a></p>
+</footer>
+
+<!-- ═══════════ SCRIPTS ═══════════ -->
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script>
+// Mobile nav
+document.getElementById('hamburger').addEventListener('click',function(){
+  document.getElementById('navLinks').classList.toggle('open');
+});
+document.querySelectorAll('#navLinks a').forEach(function(l){
+  l.addEventListener('click',function(){document.getElementById('navLinks').classList.remove('open')});
+});
+
+// Form → mailto
+document.getElementById('offerForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var fields = {
+    name: document.getElementById('name').value.trim(),
+    email: document.getElementById('email').value.trim(),
+    phone: document.getElementById('phone').value.trim(),
+    nationality: document.getElementById('nationality').value.trim(),
+    groupSize: document.getElementById('groupSize').value,
+    experience: document.getElementById('experience').value,
+    dates: document.getElementById('dates').value.trim(),
+    flexibility: document.getElementById('flexibility').value,
+    message: document.getElementById('message').value.trim()
+  };
+  var interests = []; document.querySelectorAll('input[name="interest"]:checked').forEach(function(c){interests.push(c.value)});
+  var pkg = document.querySelector('input[name="package"]:checked');
+  var needs = []; document.querySelectorAll('input[name="needs"]:checked').forEach(function(c){needs.push(c.value)});
+
+  var body = '=== BOOKING REQUEST ===\n\n';
+  body += 'Name: ' + fields.name + '\nEmail: ' + fields.email + '\n';
+  if(fields.phone) body += 'Phone: ' + fields.phone + '\n';
+  if(fields.nationality) body += 'Nationality: ' + fields.nationality + '\n';
+  body += '\n--- TRIP DETAILS ---\n';
+  if(interests.length) body += 'Interests:\n- ' + interests.join('\n- ') + '\n';
+  if(pkg) body += 'Package: ' + pkg.value + '\n';
+  if(fields.groupSize) body += 'Group Size: ' + fields.groupSize + '\n';
+  if(fields.experience) body += 'Experience: ' + fields.experience + '\n';
+  if(fields.dates) body += 'Dates: ' + fields.dates + '\n';
+  if(fields.flexibility) body += 'Flexibility: ' + fields.flexibility + '\n';
+  if(needs.length) body += '\nEquipment/Licenses:\n- ' + needs.join('\n- ') + '\n';
+  if(fields.message) body += '\nMessage:\n' + fields.message + '\n';
+
+  window.location.href = 'mailto:mikael.gustafsson@kaxnaswildlife.hampusadamsson.com'
+    + '?subject=' + encodeURIComponent('Booking Request — ' + fields.name)
+    + '&body=' + encodeURIComponent(body);
+});
+
+// QR Code
+new QRCode(document.getElementById('qrcode'),{
+  text: 'https://kaxnaswildlife.hampusadamsson.com',
+  width: 140, height: 140,
+  colorDark: '#4a7c4f', colorLight: '#0d1a0d',
+  correctLevel: QRCode.CorrectLevel.M
+});
+
+// Smooth scroll with offset
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    var t = document.querySelector(this.getAttribute('href'));
+    if(t){e.preventDefault();window.scrollTo({top:t.offsetTop-65,behavior:'smooth'})}
+  });
+});
+</script>
+</body>
+</html>
